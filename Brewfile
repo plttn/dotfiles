@@ -127,3 +127,5 @@ cask "ngrok"
 brew "oven-sh/bun/bun", trusted: true
 # Syntax-aware git merge driver
 brew "mergiraf"
+# Fast Git hook manager written in Rust, drop-in alternative to pre-commit
+brew "prek"

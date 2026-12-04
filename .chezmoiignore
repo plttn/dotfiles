@@ -2,6 +2,7 @@
 .githooks/
 install.sh
 bootstrap-age-key.sh
+age-recipients.txt
 tests/
 LICENSE
 README.md
