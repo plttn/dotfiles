@@ -25,7 +25,7 @@ encryption = "age"
 
 [age]
   identity = {{ joinPath .chezmoi.homeDir ".config/chezmoi/key.txt" | quote }}
-  recipient = "age17ngtqly39w3rgxne0f06f84ss8rq9qpk697vye9qqcywmutu9a2qum55v0"
+  recipientsFile = {{ joinPath .chezmoi.sourceDir "age-recipients.txt" | quote }}
 
 [data]
   name = {{ $name | quote}}
