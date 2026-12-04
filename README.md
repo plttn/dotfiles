@@ -24,7 +24,11 @@ Before fetching the age key, install the 1Password CLI and give it access to
 the personal account. The bootstrap command fetches the key (one approval)
 before the first diff. The key lives at `~/.config/chezmoi/key.txt`; later runs
 skip the fetch while the file is nonempty. Use the same command to restore a
-missing key. Apply also checks for it, but diff needs the key beforehand.
+missing key. Apply also checks for it, but diff needs the key beforehand.\
+
+> [!NOTE]
+> Chezmoi will support recipients directly soon.
+> You can migrate back to that instead of a recipients file when that ships.
 
 Apply installs mise with its standalone installer from `https://mise.run` if
 `~/.local/bin/mise` is missing. It leaves an existing executable alone.
@@ -73,10 +77,10 @@ Encrypted files can also be templates (`encrypted_name.tmpl.age`).
 
 Three files in the repo root track packages. chezmoi doesn't deploy them.
 
-| File | Installed on |
-|---|---|
-| `Brewfile` | every machine |
-| `Brewfile.work` | work machines |
+| File              | Installed on                               |
+| ----------------- | ------------------------------------------ |
+| `Brewfile`        | every machine                              |
+| `Brewfile.work`   | work machines                              |
 | `Brewfile.ignore` | nowhere: installed on purpose, not tracked |
 
 - **Sorting drift:** run `brew-drift` now and then. It lists what's installed
