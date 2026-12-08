@@ -21,15 +21,22 @@ layout. These rules cover what isn't obvious from the files.
 
 ## SSH and GitHub
 
-- Never add a global `Host github.com` rule, and never change which key the
-  agent offers by default. The work identity must stay the default: private Go
-  modules clone from Go's module cache, outside any folder rule, and a
-  different default breaks them.
-- Per-identity behavior lives in folder-based `Match exec` rules in the
-  encrypted `~/.ssh/config.d/work`. Extend those instead.
+- On work machines, keys are routed by remote URL, not by folder. The
+  encrypted `~/.ssh/config.d/work` defines SSH `Host` aliases (`github.com`
+  uses the personal key), and the encrypted `~/.config/git/work.conf` sends
+  org remotes to an alias with `url.<alias>.insteadOf`. Don't reintroduce
+  folder-based `Match exec` rules.
+- Every org that private Go modules (or any other non-interactive fetch)
+  clone from needs a rewrite covering the `https://`, `git@github.com:` and
+  `ssh://` forms. `go get` runs in the module cache, outside any repo, so the
+  rewrite is the only thing that picks its key. GitHub orgs without a rewrite
+  use the personal key.
+- Leave the `hasconfig:remote.*.url` includes alone. They set commit identity
+  and match the stored URL, which `insteadOf` doesn't change.
 - The dotfiles remote uses SSH. Don't switch it to HTTPS: `gh` supplies the
   token there, and its active account is the work one.
-- Check an identity with `ssh -T git@github.com` from the folder in question.
+- Check an alias with `ssh -T git@<alias>`, and a repo's routing with
+  `git remote -v` (which shows the rewritten URL).
 
 ## chezmoi gotchas
 
