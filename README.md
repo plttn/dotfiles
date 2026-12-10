@@ -24,11 +24,7 @@ Before fetching the age key, install the 1Password CLI and give it access to
 the personal account. The bootstrap command fetches the key (one approval)
 before the first diff. The key lives at `~/.config/chezmoi/key.txt`; later runs
 skip the fetch while the file is nonempty. Use the same command to restore a
-missing key. Apply also checks for it, but diff needs the key beforehand.\
-
-> [!NOTE]
-> Chezmoi will support recipients directly soon.
-> You can migrate back to that instead of a recipients file when that ships.
+missing key. Apply also checks for it, but diff needs the key beforehand.
 
 Apply installs mise with its standalone installer from `https://mise.run` if
 `~/.local/bin/mise` is missing. It leaves an existing executable alone.
