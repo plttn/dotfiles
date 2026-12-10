@@ -1,0 +1,13 @@
+{
+  // Highlight chezmoi templates as their target language...
+  "files.associations": {
+    "*.toml.tmpl": "toml",
+    "*.sh.tmpl": "shellscript",
+    "*.md.tmpl": "markdown",
+    "**/private_dot_config/git/*.tmpl": "ini"
+  },
+  // ...with Go template highlighting on top.
+  "go-template.patterns": ["**/*.tmpl"],
+  // Taplo's semantic tokens would win over the Go template ones in TOML files.
+  "evenBetterToml.syntax.semanticTokens": false
+}

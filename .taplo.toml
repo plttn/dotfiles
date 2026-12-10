@@ -1,0 +1,2 @@
+# Go template syntax in chezmoi templates isn't valid TOML.
+exclude = ["**/*.tmpl"]
