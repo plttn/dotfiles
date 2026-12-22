@@ -207,6 +207,8 @@ echo 'complete -c mise -f -a dotfiles_test_completion'
         config = self.home / ".config/betterleaks/dotfiles.toml"
         config.parent.mkdir(parents=True)
         config.write_text(r"""
+prefilter = '''matchesAny(attributes["path"], [`\.age$`])'''
+
 [extend]
 useDefault = true
 
@@ -214,9 +216,6 @@ useDefault = true
 id = "internal-name"
 regex = '''(?i)\bfakecorp\b'''
 keywords = ["fakecorp"]
-
-[[allowlists]]
-paths = ['''\.age$''']
 """)
         repo = self.base / "repo"
         self.run_command(TOOLS["git"], "init", "--quiet", "--initial-branch=main", repo)

@@ -34,18 +34,21 @@ while read -r local_ref local_sha remote_ref remote_sha; do
         range="$local_sha --not --remotes"
     fi
     # shellcheck disable=SC2086 # $range holds several rev-list arguments.
-    [ -n "$(git rev-list $range | head -n 1)" ] || continue
+    commits=$(git rev-list $range)
+    [ -n "$commits" ] || continue
 
-    # betterleaks must not read the ref list that git sends on stdin.
-    betterleaks git --config "$config" --log-opts "$range" \
-        --log-level warn --redact --verbose --no-banner --no-color . </dev/null ||
-        status=1
-    # betterleaks scans patches, not commit messages.
-    # shellcheck disable=SC2086
-    git log --format=%B $range |
-        betterleaks stdin --config "$config" \
-            --log-level warn --redact --verbose --no-banner --no-color ||
-        status=1
+    # Scan the patches and messages of exactly these commits. Findings exit
+    # with 10, so a betterleaks error isn't reported as a leak.
+    rc=0
+    printf '%s\n' "$commits" |
+        betterleaks git --config "$config" --commit-list-file - \
+            --include commit-messages --exit-code 10 \
+            --log-level warn --redact --no-banner --no-color . || rc=$?
+    case "$rc" in
+        0) ;;
+        10) status=1 ;;
+        *) fail "betterleaks failed (exit $rc), so the commits were not scanned." ;;
+    esac
 done
 
 [ "$status" -eq 0 ] ||
