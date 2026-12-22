@@ -20,6 +20,9 @@ if status is-interactive
     atuin init fish | source
     zoxide init fish | source
 
+    abbr -a ll eza -l
+    abbr -a la eza -la
+
     scheme set monokai
     if test -x ~/.local/bin/mise
         ~/.local/bin/mise activate fish | source
@@ -55,15 +58,15 @@ test -f ~/.config/op/plugins.sh; and source ~/.config/op/plugins.sh
 
 direnv hook fish | source
 
-# Commands that currently have registered completions
-# leave until fish 4.10 https://github.com/fish-shell/fish-shell/issues/13049
-
+# Commands that currently have registered completions. Only used by the function below.
 function __registered_completion_cmds
     complete | string replace -rf -- '^complete(?: -[a-zA-Z]| --[a-z-]+)* (\'[^\']*\'|\S+).*' '$1' | string unescape | sort -u
 end
 
 # direnv 2.38.2's function, plus: re-source completions fish drops when the path changes.
-# leave until fish 4.10 https://github.com/fish-shell/fish-shell/issues/13049
+# fish 4.10 fixed this for most commands (#13049), but not for completion scripts that run
+# `complete -c CMD -e` on themselves, as Cobra's do (gh, chezmoi, docker, ...). Leave until
+# that changes: https://github.com/fish-shell/fish-shell/issues/13147
 function __direnv_update_fish_complete_path
     set -l desired
     for p in $fish_complete_path
